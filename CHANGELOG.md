@@ -11,15 +11,15 @@
 
 ### Changed
 
-- Runtime: Update Next.js to 16.5.1.
-- Development: Prevent Next.js from adding upgrade reminders to AGENTS.md.
-- Docs: Show where Grok Build and Cursor find the shared coding skills.
-- Docs: Lead with the campaign attribution example and local setup without a Storyblok token.
-- CI: Update CodeQL to 4.39.5.
+- Runtime: Update Next.js to 16.5.1 ([#193](https://github.com/marcop135/nextstory/pull/193), [#191](https://github.com/marcop135/nextstory/issues/191)).
+- Development: Prevent Next.js from adding upgrade reminders to AGENTS.md ([#193](https://github.com/marcop135/nextstory/pull/193), [#191](https://github.com/marcop135/nextstory/issues/191)).
+- Docs: Show where Grok Build and Cursor find the shared coding skills ([#192](https://github.com/marcop135/nextstory/pull/192)).
+- Docs: Lead with the campaign attribution example and local setup without a Storyblok token ([#192](https://github.com/marcop135/nextstory/pull/192)).
+- CI: Update CodeQL to 4.39.5 ([#193](https://github.com/marcop135/nextstory/pull/193), [#191](https://github.com/marcop135/nextstory/issues/191)).
 
 ### Security
 
-- Dependencies: Patch cross-spawn to 7.1.2 and minimatch to 11.0.13.
+- Dependencies: Patch cross-spawn to 7.1.2 and minimatch to 11.0.13 ([#193](https://github.com/marcop135/nextstory/pull/193), [#191](https://github.com/marcop135/nextstory/issues/191)).
 
 ## [0.18.1] - 2026-11-28
 
