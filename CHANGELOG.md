@@ -7,6 +7,20 @@
 
 ## [Unreleased]
 
+## [0.18.2] - 2026-12-14
+
+### Changed
+
+- Runtime: Update Next.js to 16.5.1.
+- Development: Prevent Next.js from adding upgrade reminders to AGENTS.md.
+- Docs: Show where Grok Build and Cursor find the shared coding skills.
+- Docs: Lead with the campaign attribution example and local setup without a Storyblok token.
+- CI: Update CodeQL to 4.39.5.
+
+### Security
+
+- Dependencies: Patch cross-spawn to 7.1.2 and minimatch to 11.0.13.
+
 ## [0.18.1] - 2026-11-28
 
 ### Changed
