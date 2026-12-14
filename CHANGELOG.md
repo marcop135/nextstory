@@ -7,6 +7,8 @@
 
 ## [Unreleased]
 
+## [0.18.2] - 2026-12-14
+
 ### Changed
 
 - Runtime: Update Next.js to 16.5.1.
