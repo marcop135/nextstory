@@ -12,14 +12,32 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/marcop135/nextstory/ci.yml?branch=develop&label=CI)](https://github.com/marcop135/nextstory/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/marcop135/nextstory?label=Release)](https://github.com/marcop135/nextstory/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](./LICENSE)
-[![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Node.js 22.13+ or 24+](https://img.shields.io/badge/Node.js-22.13%2B%20or%2024%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19-087EA4?logo=react&logoColor=white)](https://react.dev/)
 [![Storyblok](https://img.shields.io/badge/Storyblok-CMS-09B3AF?logo=storyblok&logoColor=white)](https://www.storyblok.com/)
 
-**A marketing site is more than its pages.** Next Story is a [Next.js](https://nextjs.org/) and [Storyblok](https://www.storyblok.com/) [live demo](https://nextstory.marcopontili.com) that runs what turns a visit into a lead, in public: campaigns, consent, attribution, preview, caching, and releases.
+**A marketing site is more than its pages.** Next Story is a [Next.js](https://nextjs.org/) and [Storyblok CMS](https://www.storyblok.com/) live demo that runs what turns a visit into a lead, in public: campaigns, consent, attribution, preview, caching, and releases.
 
 Every page shows one part working and links to its code. **Marketers** build pages and campaigns from blocks in Storyblok; **developers** own the blocks, the lead pipeline, and the guardrails.
+
+In the [Campaign workshop](https://nextstory.marcopontili.com/campaign-workshop), pick the features to promote, save a draft and inspect the attribution data attached to a lead.
+
+Live demo: **[nextstory.marcopontili.com](https://nextstory.marcopontili.com)**
+
+## Quick start
+
+Use Node.js 22.13 or later in the 22.x line, or Node.js 24 and above.
+
+```bash
+git clone https://github.com/marcop135/nextstory.git
+cd nextstory
+npm ci
+cp .env.example .env
+npm run dev
+```
+
+Open http://localhost:3000. Without a Storyblok delivery token, bundled English/German stories run locally.
 
 ## Features
 
@@ -33,8 +51,6 @@ Every page shows one part working and links to its code. **Marketers** build pag
 - Read-only Markdown, catalogs, OpenAPI, and agent skills
 
 ## Explore the demo
-
-Live demo: **[nextstory.marcopontili.com](https://nextstory.marcopontili.com)**
 
 | Page | What you can do |
 | --- | --- |
@@ -78,17 +94,7 @@ See [Architecture](docs/architecture.md) for request flows.
 | Hosting | Vercel |
 | DNS | Cloudflare |
 
-## Quick start
-
-Requires Node.js 22+.
-
-```bash
-npm install
-cp .env.example .env
-npm run dev
-```
-
-Open http://localhost:3000. Without a Storyblok delivery token, bundled English/German stories run locally.
+## Testing
 
 Run `npm test` for CMS workflows.
 
@@ -100,7 +106,7 @@ Against a running build:
 
 ## Agent skills
 
-Four shared coding skills and three public, read-only workflows. See the [agent skills guide](docs/agent-skills.md).
+Claude Code, Codex, Grok Build, and Cursor share four coding skills. The [agent skills guide](docs/agent-skills.md) also covers three read-only workflows for the live site.
 
 ## Storyblok setup
 

@@ -1,10 +1,6 @@
 # Next Story documentation
 
-Start the demo, connect Storyblok, or find the guide for a code change.
-
-## Start here
-
-Start with [Local development](commands.md#local-development) to run the bundled demo, then follow [Storyblok setup](commands.md#storyblok) to connect a space.
+Run the [bundled demo](commands.md#local-development) without a token. To use your own content, [connect a Storyblok space](commands.md#storyblok).
 
 ## Make a change
 
