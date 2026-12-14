@@ -1,6 +1,6 @@
 # Agent skills
 
-Point Claude Code, Cursor, or Codex at the right how-to, the trap to avoid, and the checks CI runs.
+Open the clone in Claude Code, Codex, Grok Build, or Cursor. Each skill links to a guide and lists the checks CI runs.
 
 Three public workflows read a German page, inspect the block model, and trace a block to code. They are read-only and need no key: [skill index](https://nextstory.marcopontili.com/.well-known/agent-skills/index.json) and [For agents](https://nextstory.marcopontili.com/for-agents).
 
@@ -15,7 +15,7 @@ Three public workflows read a German page, inspect the block model, and trace a 
 
 ## Where they live
 
-One `SKILL.md` per skill under [`.agents/skills/`](../.agents/skills/). [`.claude/skills/`](../.claude/skills/) holds symlinks to that source, not a second copy. Both paths stay: Claude Code only reads `.claude/skills/`; Codex only reads `.agents/skills/`; Cursor reads either.
+Codex reads [`.agents/skills/`](../.agents/skills/). Claude Code follows the links in [`.claude/skills/`](../.claude/skills/) to the same files. Grok Build and Cursor read either directory.
 
 ## Add a skill
 

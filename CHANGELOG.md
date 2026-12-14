@@ -7,6 +7,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Docs: Show where Grok Build and Cursor find the shared coding skills.
+- Docs: Lead with the campaign attribution example and local setup without a Storyblok token.
+
 ## [0.18.1] - 2026-11-28
 
 ### Changed

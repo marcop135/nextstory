@@ -1,13 +1,11 @@
 # Setup and commands
 
-Install dependencies, run the demo, set environment variables, and connect your own Storyblok space.
-
 Use Node.js `^22.13.0 || >=24` and npm. Run commands from the repository root. Bundled seed stories work without a Storyblok account.
 
 ## Local development
 
 ```bash
-npm install
+npm ci
 cp .env.example .env   # first setup only; preserve an existing .env
 npm run dev            # http://localhost:3000
 ```
