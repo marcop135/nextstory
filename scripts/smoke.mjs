@@ -89,6 +89,13 @@ for (const [path, lang, text] of pages) {
   }
 }
 
+for (const [alias, path] of [["/home", "/"], ["/en", "/"], ["/de/home", "/de"], ["/en/blocks", "/blocks"]]) {
+  const html = await (await fetch(base + alias)).text();
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  check(canonical && new URL(canonical).pathname === path, `${alias}: expected canonical path ${path}`);
+  check(html.includes(`<meta property="og:url" content="${canonical}"`), `${alias}: inconsistent Open Graph URL`);
+}
+
 for (const path of ["/config", "/de/config", "/does-not-exist"]) {
   const res = await fetch(base + path);
   check(res.status === 404, `${path}: expected 404, got ${res.status}`);
