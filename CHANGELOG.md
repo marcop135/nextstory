@@ -7,6 +7,8 @@
 
 ## [Unreleased]
 
+## [0.18.3] - 2026-12-17
+
 ### Fixed
 
 - Accessibility: Stop scroll animations immediately when readers enable reduced motion ([#195](https://github.com/marcop135/nextstory/issues/195)).
