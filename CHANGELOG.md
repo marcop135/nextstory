@@ -11,6 +11,7 @@
 
 - Accessibility: Stop scroll animations immediately when readers enable reduced motion ([#195](https://github.com/marcop135/nextstory/issues/195)).
 - SEO: Use one canonical URL per story and language across all aliases ([#197](https://github.com/marcop135/nextstory/issues/197)).
+- Accessibility: Keep focus in the active field when Escape closes the mobile menu ([#196](https://github.com/marcop135/nextstory/issues/196)).
 
 ## [0.18.2] - 2026-12-14
 

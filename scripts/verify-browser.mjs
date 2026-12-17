@@ -86,8 +86,15 @@ try {
   await menu.focus();
   await page.keyboard.press("Space");
   assert.equal(await menu.getAttribute("aria-expanded"), "true");
+  await page.keyboard.press("Tab");
   await page.keyboard.press("Escape");
   assert.equal(await menu.getAttribute("aria-expanded"), "false");
+  assert.ok(await menu.evaluate((el) => el === document.activeElement));
+  await menu.click();
+  const outside = page.locator("main a").first();
+  await outside.focus();
+  await page.keyboard.press("Escape");
+  assert.ok(await outside.evaluate((el) => el === document.activeElement));
   await menu.click();
   await page.locator("#site-nav").getByRole("link", { name: "Block-Bibliothek", exact: true }).click();
   await page.waitForURL("**/de/blocks");
