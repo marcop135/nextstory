@@ -10,7 +10,7 @@ import { CAMPAIGN_DRAFT_COOKIE, CAMPAIGN_DRAFT_SLUG, campaignDraftSecret, readCa
 import { fetchStory } from "@/lib/fetch-story";
 import { hreflangAlternates, storyblokLanguage } from "@/lib/i18n";
 import { INDEX_ROBOTS, SITE_NAME, notFoundTitle, ogImageFor, pageJsonLd, siteDescription } from "@/lib/site";
-import { isPageSlug, parseStorySegments } from "@/lib/story-path";
+import { isPageSlug, parseStorySegments, publicPathForSlug } from "@/lib/story-path";
 import { markdownPathForPage } from "@/lib/agent-paths";
 
 type PageProps = {
@@ -22,7 +22,7 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug: segments } = await params;
-  const { locale, slug, pathname } = parseStorySegments(segments);
+  const { locale, slug } = parseStorySegments(segments);
   const result = isPageSlug(slug)
     ? await fetchStory(slug, storyblokLanguage(locale))
     : null;
@@ -36,7 +36,7 @@ export async function generateMetadata({
   // A page without its own description keeps the locale's site description in meta and Open Graph.
   const description = content.seo_description || siteDescription(locale);
 
-  const canonical = pathname ? `/${pathname}` : "/";
+  const canonical = publicPathForSlug(slug, locale);
 
   return {
     title: { absolute: title },
@@ -61,7 +61,7 @@ export async function generateMetadata({
 
 export default async function StoryPage({ params, searchParams }: PageProps) {
   const { slug: segments } = await params;
-  const { locale, slug, pathname } = parseStorySegments(segments);
+  const { locale, slug } = parseStorySegments(segments);
   if (!isPageSlug(slug)) notFound();
   const result = await fetchStory(slug, storyblokLanguage(locale));
   if (!result) notFound();
@@ -95,7 +95,7 @@ export default async function StoryPage({ params, searchParams }: PageProps) {
       <StoryRenderer story={result.story} source={result.source} preview={preview} campaignSelection={campaignSelection} />
       <JsonLd
         data={pageJsonLd({
-          path: pathname ? `/${pathname}` : "/",
+          path: publicPathForSlug(slug, locale),
           name: content.seo_title || result.story.name || SITE_NAME,
           description: content.seo_description || siteDescription(locale),
           locale,

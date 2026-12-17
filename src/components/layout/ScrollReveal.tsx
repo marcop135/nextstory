@@ -38,7 +38,8 @@ export function ScrollReveal() {
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined" || typeof Element.prototype.animate !== "function") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
 
     const fold = window.innerHeight;
     const animations = new Map<Element, Animation>();
@@ -69,10 +70,14 @@ export function ScrollReveal() {
       observer.observe(element);
     }
 
-    return () => {
+    const stop = () => {
+      motion.removeEventListener("change", stop);
       observer.disconnect();
       for (const animation of animations.values()) animation.cancel();
+      animations.clear();
     };
+    motion.addEventListener("change", stop);
+    return stop;
   }, [pathname]);
 
   return null;

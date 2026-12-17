@@ -67,6 +67,15 @@ try {
   await visual.scrollIntoViewIfNeeded();
   assert.equal(await visual.getAttribute("data-motion"), "static", "Completed sequence must not replay");
 
+  await page.reload({ waitUntil: "networkidle" });
+  const held = () => page.evaluate(() => document.querySelector("main").getAnimations({ subtree: true })
+    .filter((animation) => animation.constructor === Animation && animation.playState === "paused").length);
+  assert.ok(await held() > 0, "Offscreen blocks should await scrolling");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await state("static");
+  assert.equal(await held(), 0, "Enabling reduced motion must release all held blocks");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+
   await page.goto(`${base}/de`, { waitUntil: "networkidle" });
   await page.keyboard.press("Tab");
   assert.equal(await page.locator(".skip-link").evaluate((el) => el === document.activeElement), true);
