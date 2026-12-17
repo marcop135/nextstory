@@ -7,10 +7,6 @@
 
 ## [Unreleased]
 
-### Fixed
-
-- Accept mixed-case JSON media types and reject JSONP in campaign submissions. ([#198](https://github.com/marcop135/nextstory/issues/198)).
-
 ## [0.18.2] - 2026-12-14
 
 ### Changed
