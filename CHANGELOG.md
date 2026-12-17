@@ -7,6 +7,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Use the sitemap URL for localized story aliases and their sharing metadata. ([#197](https://github.com/marcop135/nextstory/issues/197)).
+
 ## [0.18.2] - 2026-12-14
 
 ### Changed
