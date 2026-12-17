@@ -23,13 +23,13 @@ function fail(error: string, status: number) {
 type Submission = { featureUids: unknown; locale?: string; form: boolean };
 
 async function readSubmission(request: NextRequest): Promise<Submission | null> {
-  const type = request.headers.get("content-type") ?? "";
+  const type = request.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase();
   try {
-    if (type.startsWith("application/json")) {
+    if (type === "application/json") {
       const body = (await request.json()) as { featureUids?: unknown } | null;
       return { featureUids: body?.featureUids, form: false };
     }
-    if (type.startsWith("application/x-www-form-urlencoded") || type.startsWith("multipart/form-data")) {
+    if (type === "application/x-www-form-urlencoded" || type === "multipart/form-data") {
       const data = await request.formData();
       const locale = data.get("locale");
       return { featureUids: data.getAll("featureUids"), locale: typeof locale === "string" ? locale : undefined, form: true };

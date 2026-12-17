@@ -20,6 +20,14 @@ beforeEach(() => {
   vi.stubEnv("CAMPAIGN_DRAFT_SECRET", "draft-secret");
 });
 
+it("matches the complete JSON media type regardless of case or parameters", async () => {
+  const selection = { featureUids: ["workshop-feature-1"] };
+  const rejected = await POST(request(selection, { type: "application/jsonp" }));
+  expect(rejected.status).toBe(400);
+  expect(rejected.headers.has("set-cookie")).toBe(false);
+  expect((await POST(request(selection, { type: "Application/JSON; charset=utf-8" }))).status).toBe(200);
+});
+
 it("signs the selection into an httpOnly cookie", async () => {
   const response = await POST(request({ featureUids: ["workshop-feature-1"] }));
   expect(response.status).toBe(200);
