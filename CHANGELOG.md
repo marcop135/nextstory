@@ -9,7 +9,7 @@
 
 ### Fixed
 
-- Stop pending scroll animations when reduced motion is enabled. ([#195](https://github.com/marcop135/nextstory/issues/195)).
+- Accessibility: Stop scroll animations immediately when readers enable reduced motion ([#195](https://github.com/marcop135/nextstory/issues/195)).
 
 ## [0.18.2] - 2026-12-14
 
