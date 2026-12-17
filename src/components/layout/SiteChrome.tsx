@@ -52,7 +52,9 @@ export function SiteHeader({ copy }: { copy: Record<Locale, ChromeCopy> }) {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setOpen(false);
-      toggle.current?.focus();
+      if (event.target instanceof Element && event.target.closest("#site-nav")) {
+        toggle.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);

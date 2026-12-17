@@ -7,6 +7,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep focus in the current field when Escape is pressed outside the mobile menu. ([#196](https://github.com/marcop135/nextstory/issues/196)).
+
 ## [0.18.2] - 2026-12-14
 
 ### Changed
