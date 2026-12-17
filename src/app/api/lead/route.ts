@@ -25,7 +25,8 @@ function clientIp(request: NextRequest): string {
 export async function POST(request: NextRequest) {
   const origin = request.headers.get("origin");
   if (origin !== request.nextUrl.origin) return fail("forbidden", 403);
-  if (!request.headers.get("content-type")?.startsWith("application/json")) return fail("invalid_request", 415);
+  const type = request.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase();
+  if (type !== "application/json") return fail("invalid_request", 415);
 
   const ip = clientIp(request);
   const wait = rateLimit(ip);

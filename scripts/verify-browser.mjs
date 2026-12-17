@@ -67,6 +67,15 @@ try {
   await visual.scrollIntoViewIfNeeded();
   assert.equal(await visual.getAttribute("data-motion"), "static", "Completed sequence must not replay");
 
+  await page.reload({ waitUntil: "networkidle" });
+  const held = () => page.evaluate(() => document.querySelector("main").getAnimations({ subtree: true })
+    .filter((animation) => animation.constructor === Animation && animation.playState === "paused").length);
+  assert.ok(await held() > 0, "Offscreen blocks should await scrolling");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await state("static");
+  assert.equal(await held(), 0, "Enabling reduced motion must release all held blocks");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+
   await page.goto(`${base}/de`, { waitUntil: "networkidle" });
   await page.keyboard.press("Tab");
   assert.equal(await page.locator(".skip-link").evaluate((el) => el === document.activeElement), true);
@@ -77,8 +86,15 @@ try {
   await menu.focus();
   await page.keyboard.press("Space");
   assert.equal(await menu.getAttribute("aria-expanded"), "true");
+  await page.keyboard.press("Tab");
   await page.keyboard.press("Escape");
   assert.equal(await menu.getAttribute("aria-expanded"), "false");
+  assert.ok(await menu.evaluate((el) => el === document.activeElement));
+  await menu.click();
+  const outside = page.locator("main a").first();
+  await outside.focus();
+  await page.keyboard.press("Escape");
+  assert.ok(await outside.evaluate((el) => el === document.activeElement));
   await menu.click();
   await page.locator("#site-nav").getByRole("link", { name: "Block-Bibliothek", exact: true }).click();
   await page.waitForURL("**/de/blocks");

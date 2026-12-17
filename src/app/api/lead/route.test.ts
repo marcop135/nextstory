@@ -43,6 +43,12 @@ beforeEach(() => {
 });
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
+it("matches the complete JSON media type regardless of case or parameters", async () => {
+  expect((await POST(request(valid, { type: "application/jsonp" }))).status).toBe(415);
+  expect(fetchMock).not.toHaveBeenCalled();
+  expect((await POST(request(valid, { type: "Application/JSON; charset=utf-8" }))).status).toBe(200);
+});
+
 it("verifies Turnstile and forwards the lead with server-side consent text and locale", async () => {
   const response = await POST(request(valid, { cookie: "hubspotutk=abc123" }));
   expect(await response.json()).toEqual({ ok: true, mode: "hubspot" });
