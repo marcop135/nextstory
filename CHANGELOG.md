@@ -7,6 +7,14 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Runtime: Update Next.js to 16.5.3 ([#215](https://github.com/marcop135/nextstory/issues/215)).
+
+### Security
+
+- Dependencies: Update ws and minimatch to clear three npm audit advisories ([#215](https://github.com/marcop135/nextstory/issues/215)).
+
 ## [0.18.3] - 2026-12-17
 
 ### Fixed
