@@ -7,6 +7,8 @@
 
 ## [Unreleased]
 
+## [0.18.4] - 2027-01-01
+
 ### Changed
 
 - Runtime: Update Next.js to 16.5.3 ([#215](https://github.com/marcop135/nextstory/issues/215)).
