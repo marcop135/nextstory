@@ -7,6 +7,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Tooling: Update Playwright to 1.66.1 ([#219](https://github.com/marcop135/nextstory/issues/219)).
+- CI: Update CodeQL to 4.39.7 and setup-node to 7.2.0 ([#219](https://github.com/marcop135/nextstory/issues/219)).
+
 ## [0.18.4] - 2027-01-01
 
 ### Changed
