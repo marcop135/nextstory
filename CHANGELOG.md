@@ -7,6 +7,8 @@
 
 ## [Unreleased]
 
+## [0.18.5] - 2027-01-02
+
 ### Changed
 
 - Tooling: Update Playwright to 1.66.1 ([#219](https://github.com/marcop135/nextstory/issues/219)).
